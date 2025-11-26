@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f5dc, #c1e1c1);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 80%;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #ff6b8b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            color: #5a9367;
+            margin: 20px 0;
+        }
+        
+        .signature {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 30px;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.8;
+            animation: float 8s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #ff6b8b;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background-color: #ff6b8b;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -12.5px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -12.5px;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0);
+            }
+            33% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            66% {
+                transform: translateY(10px) rotate(-5deg);
+            }
+        }
+        
+        .cake {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .container {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>3IDMILED SAA3IDDDD BROO 🎉</h1>
+        <div class="cake">🎂</div>
+        <div class="message">ENTI <span style="color:#ff6b8b;">L FAR</span> MTA3 9ALBIII! 🐀❤️</div>
+        <div class="message">YOU UNLOCKED THE WAY TO HELL(ADULTHOOD)!</div>
+        <div class="signature">HAPPY 20SSSSSSSSSSSSS❤️</div>
+    </div>
+
+    <script>
+        // Create floating elements
+        function createFloatingElements() {
+            const container = document.body;
+            const elementCount = 25;
+            
+            for (let i = 0; i < elementCount; i++) {
+                // Randomly decide if it's a rat or a heart
+                const isRat = Math.random() > 0.5;
+                
+                let element;
+                if (isRat) {
+                    element = document.createElement('div');
+                    element.classList.add('emoji');
+                    element.innerHTML = '🐀';
+                    element.style.fontSize = `${Math.random() * 30 + 20}px`;
+                } else {
+                    element = document.createElement('div');
+                    element.classList.add('heart');
+                    
+                    // Random size for hearts
+                    const size = Math.random() * 20 + 15;
+                    element.style.width = `${size}px`;
+                    element.style.height = `${size}px`;
+                    
+                    // Random color for hearts
+                    const colors = ['#ff6b8b', '#ff8e8e', '#ffb3c6', '#ffccd5'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    element.style.backgroundColor = randomColor;
+                }
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                element.style.left = `${left}vw`;
+                element.style.top = `${top}vh`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 5;
+                const duration = 5 + Math.random() * 5;
+                element.style.animationDelay = `${delay}s`;
+                element.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(element);
+            }
+        }
+        
+        // Create floating elements when page loads
+        window.onload = createFloatingElements;
+    </script>
+</body>
+</html>
